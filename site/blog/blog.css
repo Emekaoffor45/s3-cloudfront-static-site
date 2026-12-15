@@ -72,11 +72,65 @@ a {
 .topbar nav a:hover {
   opacity: 1;
 }
+.topbar nav {
+  margin-left: auto;
+}
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: none;
+  background: var(--cream);
+  color: var(--ink);
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow:
+    4px 4px 10px var(--clay-lo),
+    -4px -4px 10px var(--clay-hi);
+  transition:
+    box-shadow 0.15s ease,
+    color 0.2s ease;
+}
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+  color: var(--clay);
+}
+.theme-toggle:active {
+  box-shadow:
+    inset 3px 3px 7px var(--clay-lo),
+    inset -3px -3px 7px var(--clay-hi);
+}
+.theme-toggle svg {
+  width: 18px;
+  height: 18px;
+}
+.theme-toggle .icon-sun {
+  display: none;
+}
+html[data-theme="dark"] .theme-toggle .icon-sun {
+  display: block;
+}
+html[data-theme="dark"] .theme-toggle .icon-moon {
+  display: none;
+}
 @media (max-width: 560px) {
   .topbar .wrap {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 6px;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+  }
+  .topbar .name {
+    flex: 1;
+  }
+  .theme-toggle {
+    order: 2;
+  }
+  .topbar nav {
+    order: 3;
+    flex-basis: 100%;
+    margin-left: 0;
   }
   .topbar nav a {
     margin: 0 18px 0 0;

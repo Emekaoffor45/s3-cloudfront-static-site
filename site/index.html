@@ -318,6 +318,14 @@
           gap: 12px;
         }
       }
+      @media (min-width: 641px) and (max-width: 860px) {
+        .nav-links {
+          gap: 20px;
+        }
+        .nav-right {
+          gap: 16px;
+        }
+      }
       @media (max-width: 420px) {
         .logo {
           font-size: 17px;
@@ -991,61 +999,70 @@
 
       .flyer {
         position: fixed;
-        right: 26px;
-        bottom: 26px;
+        left: 50%;
+        top: 50%;
         z-index: 95;
-        width: 340px;
-        max-width: calc(100vw - 24px);
-        padding: 20px 22px 24px;
-        border-radius: 22px;
+        width: min(560px, calc(100vw - 32px));
+        max-height: calc(100vh - 120px);
+        overflow: auto;
+        padding: 36px 38px 40px;
+        border-radius: 28px;
         background: var(--cream-2);
         color: var(--ink);
-        overflow: hidden;
         box-shadow:
-          10px 10px 24px var(--clay-lo),
-          -6px -6px 18px var(--clay-hi);
+          0 30px 80px rgba(0, 0, 0, 0.28),
+          12px 12px 28px var(--clay-lo),
+          -8px -8px 22px var(--clay-hi);
         opacity: 0;
-        transform: translateY(16px);
+        transform: translate(-50%, calc(-50% + 24px)) scale(0.97);
         transition:
-          opacity 0.35s ease,
-          transform 0.35s ease;
+          opacity 0.4s ease,
+          transform 0.4s ease;
       }
       .flyer.show {
         opacity: 1;
-        transform: translateY(0);
+        transform: translate(-50%, -50%) scale(1);
       }
       .flyer-label {
         font-family: var(--mono);
-        font-size: 10px;
+        font-size: 12px;
         text-transform: uppercase;
-        letter-spacing: 0.1em;
+        letter-spacing: 0.12em;
         color: var(--clay);
       }
       .flyer-title {
         font-family: var(--display);
         font-weight: 400;
-        font-size: 20px;
-        line-height: 1.25;
-        margin: 6px 28px 6px 0;
+        font-size: 34px;
+        line-height: 1.15;
+        letter-spacing: -0.01em;
+        margin: 10px 36px 12px 0;
       }
       .flyer-text {
-        font-size: 14px;
+        font-size: 17px;
         color: var(--ink-soft);
       }
       .flyer .proj-links {
-        margin-top: 14px;
+        margin-top: 24px;
+        gap: 12px;
+      }
+      .flyer .proj-btn {
+        min-height: 46px;
+        padding: 0 22px;
+        border-radius: 23px;
+        font-size: 13px;
       }
       .flyer-close {
         position: absolute;
-        top: 12px;
-        right: 12px;
-        width: 32px;
-        height: 32px;
+        top: 18px;
+        right: 18px;
+        width: 40px;
+        height: 40px;
         border: none;
         border-radius: 50%;
         background: transparent;
         color: var(--ink-soft);
-        font-size: 20px;
+        font-size: 26px;
         line-height: 1;
         cursor: pointer;
       }
@@ -1058,7 +1075,7 @@
         position: absolute;
         left: 0;
         bottom: 0;
-        height: 3px;
+        height: 4px;
         width: 100%;
         background: var(--clay);
         transform-origin: left center;
@@ -1077,19 +1094,38 @@
       }
       @media (max-width: 640px) {
         .flyer {
-          left: 12px;
-          right: 12px;
-          bottom: 12px;
-          width: auto;
-          max-width: 400px;
-          margin: 0 auto;
+          padding: 28px 24px 32px;
+          border-radius: 24px;
+        }
+        .flyer-title {
+          font-size: 27px;
+        }
+        .flyer-text {
+          font-size: 16px;
+        }
+      }
+      @media (max-height: 560px) {
+        .flyer {
+          top: calc(50% + 42px);
+          max-height: calc(100vh - 150px);
+          padding: 22px 26px 26px;
+        }
+        .flyer-title {
+          font-size: 24px;
+          margin: 6px 36px 8px 0;
+        }
+        .flyer-text {
+          font-size: 15px;
+        }
+        .flyer .proj-links {
+          margin-top: 14px;
         }
       }
 
       @media (prefers-reduced-motion: reduce) {
         .flyer,
         .flyer.show {
-          transform: none;
+          transform: translate(-50%, -50%);
           transition: opacity 0.35s ease;
         }
         .flyer-bar {
