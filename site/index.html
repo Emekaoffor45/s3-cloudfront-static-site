@@ -880,7 +880,151 @@
         color: var(--ink);
       }
 
+      div.proj.live {
+        cursor: default;
+      }
+      .proj-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 16px;
+      }
+      .proj-btn {
+        display: inline-flex;
+        align-items: center;
+        min-height: 36px;
+        padding: 0 16px;
+        border-radius: 18px;
+        font-family: var(--mono);
+        font-size: 12px;
+        letter-spacing: 0.02em;
+        color: var(--ink);
+        background: var(--cream);
+        box-shadow:
+          4px 4px 10px var(--clay-lo),
+          -4px -4px 10px var(--clay-hi);
+        transition:
+          color 0.15s ease,
+          transform 0.15s ease;
+      }
+      .proj-btn:hover,
+      .proj-btn:focus-visible {
+        color: var(--clay);
+        transform: translateY(-1px);
+      }
+      .proj-btn:active {
+        transform: scale(0.97);
+        box-shadow:
+          inset 3px 3px 8px var(--clay-lo),
+          inset -3px -3px 8px var(--clay-hi);
+      }
+
+      .flyer {
+        position: fixed;
+        right: 26px;
+        bottom: 26px;
+        z-index: 95;
+        width: 340px;
+        max-width: calc(100vw - 24px);
+        padding: 20px 22px 24px;
+        border-radius: 22px;
+        background: var(--cream-2);
+        color: var(--ink);
+        overflow: hidden;
+        box-shadow:
+          10px 10px 24px var(--clay-lo),
+          -6px -6px 18px var(--clay-hi);
+        opacity: 0;
+        transform: translateY(16px);
+        transition:
+          opacity 0.35s ease,
+          transform 0.35s ease;
+      }
+      .flyer.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .flyer-label {
+        font-family: var(--mono);
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--clay);
+      }
+      .flyer-title {
+        font-family: var(--display);
+        font-weight: 400;
+        font-size: 20px;
+        line-height: 1.25;
+        margin: 6px 28px 6px 0;
+      }
+      .flyer-text {
+        font-size: 14px;
+        color: var(--ink-soft);
+      }
+      .flyer .proj-links {
+        margin-top: 14px;
+      }
+      .flyer-close {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        width: 32px;
+        height: 32px;
+        border: none;
+        border-radius: 50%;
+        background: transparent;
+        color: var(--ink-soft);
+        font-size: 20px;
+        line-height: 1;
+        cursor: pointer;
+      }
+      .flyer-close:hover,
+      .flyer-close:focus-visible {
+        color: var(--ink);
+        background: var(--cream);
+      }
+      .flyer-bar {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        height: 3px;
+        width: 100%;
+        background: var(--clay);
+        transform-origin: left center;
+        animation: flyer-countdown linear forwards;
+      }
+      .flyer.paused .flyer-bar {
+        animation-play-state: paused;
+      }
+      @keyframes flyer-countdown {
+        from {
+          transform: scaleX(1);
+        }
+        to {
+          transform: scaleX(0);
+        }
+      }
+      @media (max-width: 640px) {
+        .flyer {
+          left: 12px;
+          right: 12px;
+          bottom: 12px;
+          width: auto;
+          max-width: 400px;
+          margin: 0 auto;
+        }
+      }
+
       @media (prefers-reduced-motion: reduce) {
+        .flyer,
+        .flyer.show {
+          transform: none;
+          transition: opacity 0.35s ease;
+        }
+        .flyer-bar {
+          display: none;
+        }
         .photo-slide {
           animation: none;
         }
@@ -1265,8 +1409,48 @@
             </div>
             <div class="proj-arrow">↗</div>
           </a>
-          <div class="proj">
+          <div class="proj live">
             <div class="proj-num">04</div>
+            <div class="proj-main">
+              <h3>
+                Does More Education Mean a Longer Life?
+                <span class="proj-tag tag-live">Done</span>
+              </h3>
+              <p>
+                MSc Big Data and Infrastructure coursework. I built a small data
+                lake to test whether more schooling goes with a longer life, and
+                whether that holds across countries and income levels. I pulled
+                WHO, Eurostat and CDC data into Azure Data Lake Storage Gen2
+                (bronze, silver and gold layers), then cleaned it in Power Query,
+                wrote DAX measures and built a four-chart Power BI dashboard. More
+                schooling lined up with longer life even within the same income
+                band, though the gap ranged from about 12 years in Estonia to
+                about 2 in Greece and Malta. It shows an association, not proof of
+                cause.
+              </p>
+              <div class="proj-stack">
+                Azure Data Lake Storage Gen2 · Power BI · Power Query · DAX
+              </div>
+              <div class="proj-links">
+                <a
+                  class="proj-btn"
+                  href="projects/big-data-education-life-expectancy-walkthrough.mp4"
+                  target="_blank"
+                  rel="noopener"
+                  >Watch walkthrough ↗</a
+                >
+                <a
+                  class="proj-btn"
+                  href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fagurichard.com%2Fprojects%2Fbig-data-education-life-expectancy-slides.pptx"
+                  target="_blank"
+                  rel="noopener"
+                  >View slides (PowerPoint) ↗</a
+                >
+              </div>
+            </div>
+          </div>
+          <div class="proj">
+            <div class="proj-num">05</div>
             <div class="proj-main">
               <h3>
                 Monitoring with CloudWatch
@@ -1280,7 +1464,7 @@
             </div>
           </div>
           <div class="proj">
-            <div class="proj-num">05</div>
+            <div class="proj-num">06</div>
             <div class="proj-main">
               <h3>
                 Infrastructure as Code
@@ -1294,7 +1478,7 @@
             </div>
           </div>
           <div class="proj">
-            <div class="proj-num">06</div>
+            <div class="proj-num">07</div>
             <div class="proj-main">
               <h3>
                 GitOps delivery platform
@@ -1308,7 +1492,7 @@
             </div>
           </div>
           <div class="proj">
-            <div class="proj-num">07</div>
+            <div class="proj-num">08</div>
             <div class="proj-main">
               <h3>
                 AG&amp;Co.
@@ -1339,6 +1523,7 @@
               <li>Git / GitHub Actions CI/CD</li>
               <li>Vagrant, VirtualBox</li>
               <li>Apache, Nginx</li>
+              <li>Azure Data Lake Storage Gen2</li>
             </ul>
           </div>
           <div class="skill-cat">
@@ -1357,6 +1542,7 @@
               <li>JavaScript</li>
               <li>HTML, CSS, Tailwind</li>
               <li>SQL &amp; MySQL databases</li>
+              <li>Power BI, Power Query, DAX</li>
             </ul>
           </div>
           <div class="skill-cat">
@@ -1421,6 +1607,48 @@
         <path d="M12 19V5M5 12l7-7 7 7"></path>
       </svg>
     </button>
+
+    <div
+      class="flyer"
+      id="flyer"
+      role="dialog"
+      aria-live="polite"
+      aria-labelledby="flyer-title"
+      hidden
+    >
+      <button
+        class="flyer-close"
+        id="flyer-close"
+        type="button"
+        aria-label="Close"
+      >
+        ×
+      </button>
+      <div class="flyer-label">New project</div>
+      <h3 class="flyer-title" id="flyer-title">
+        Does More Education Mean a Longer Life?
+      </h3>
+      <p class="flyer-text">
+        A big data project on Azure and Power BI (MSc coursework).
+      </p>
+      <div class="proj-links">
+        <a
+          class="proj-btn"
+          href="projects/big-data-education-life-expectancy-walkthrough.mp4"
+          target="_blank"
+          rel="noopener"
+          >Watch walkthrough</a
+        >
+        <a
+          class="proj-btn"
+          href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fagurichard.com%2Fprojects%2Fbig-data-education-life-expectancy-slides.pptx"
+          target="_blank"
+          rel="noopener"
+          >View slides</a
+        >
+      </div>
+      <div class="flyer-bar" id="flyer-bar"></div>
+    </div>
 
     <footer>
       <div class="wrap foot-inner">
@@ -1496,6 +1724,84 @@
               root.removeAttribute("data-theme");
             }
           });
+      })();
+      (function () {
+        const DISPLAY_MS = 5000;
+        const SHOW_DELAY_MS = 1500;
+        const KEY = "flyer-big-data-seen";
+        const flyer = document.getElementById("flyer");
+        if (!flyer) return;
+        let seen = false;
+        try {
+          seen = sessionStorage.getItem(KEY) === "1";
+        } catch (e) {}
+        if (seen) {
+          flyer.remove();
+          return;
+        }
+        const bar = document.getElementById("flyer-bar");
+        const closeBtn = document.getElementById("flyer-close");
+        const pauses = new Set();
+        let remaining = DISPLAY_MS;
+        let startedAt = 0;
+        let timer = null;
+        let closed = false;
+
+        function startTimer() {
+          startedAt = Date.now();
+          timer = setTimeout(close, remaining);
+        }
+        function pause(reason) {
+          if (closed) return;
+          if (pauses.size === 0 && timer) {
+            clearTimeout(timer);
+            timer = null;
+            remaining -= Date.now() - startedAt;
+            flyer.classList.add("paused");
+          }
+          pauses.add(reason);
+        }
+        function resume(reason) {
+          if (closed || !pauses.delete(reason) || pauses.size) return;
+          flyer.classList.remove("paused");
+          startTimer();
+        }
+        function close() {
+          if (closed) return;
+          closed = true;
+          clearTimeout(timer);
+          document.removeEventListener("keydown", onKey);
+          flyer.classList.remove("show");
+          setTimeout(() => flyer.remove(), 400);
+        }
+        function onKey(e) {
+          if (e.key === "Escape") close();
+        }
+
+        flyer.addEventListener("mouseenter", () => pause("hover"));
+        flyer.addEventListener("mouseleave", () => resume("hover"));
+        flyer.addEventListener("touchstart", () => pause("touch"), {
+          passive: true,
+        });
+        flyer.addEventListener("touchend", () => resume("touch"));
+        flyer.addEventListener("touchcancel", () => resume("touch"));
+        flyer.addEventListener("focusin", () => pause("focus"));
+        flyer.addEventListener("focusout", (e) => {
+          if (!flyer.contains(e.relatedTarget)) resume("focus");
+        });
+        closeBtn.addEventListener("click", close);
+
+        setTimeout(() => {
+          try {
+            sessionStorage.setItem(KEY, "1");
+          } catch (e) {}
+          bar.style.animationDuration = DISPLAY_MS + "ms";
+          flyer.hidden = false;
+          void flyer.offsetWidth;
+          flyer.classList.add("show");
+          document.addEventListener("keydown", onKey);
+          startTimer();
+        }, SHOW_DELAY_MS);
       })();
     </script>
     <script
