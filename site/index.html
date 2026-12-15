@@ -1894,17 +1894,8 @@
       (function () {
         const DISPLAY_MS = 5000;
         const SHOW_DELAY_MS = 1500;
-        const KEY = "flyer-big-data-seen";
         const flyer = document.getElementById("flyer");
         if (!flyer) return;
-        let seen = false;
-        try {
-          seen = sessionStorage.getItem(KEY) === "1";
-        } catch (e) {}
-        if (seen) {
-          flyer.remove();
-          return;
-        }
         const bar = document.getElementById("flyer-bar");
         const closeBtn = document.getElementById("flyer-close");
         const pauses = new Set();
@@ -1958,9 +1949,6 @@
         closeBtn.addEventListener("click", close);
 
         setTimeout(() => {
-          try {
-            sessionStorage.setItem(KEY, "1");
-          } catch (e) {}
           bar.style.animationDuration = DISPLAY_MS + "ms";
           flyer.hidden = false;
           void flyer.offsetWidth;
